@@ -1,0 +1,6 @@
+{
+  "name": "vms",
+  "description": "Vehicle Management System",
+  "private": true,
+  "packageManager": "pnpm@12.30.1"
+}
