@@ -1,6 +1,14 @@
 {
   "name": "vms",
-  "description": "Vehicle Management System",
   "private": true,
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.30.1",
+  "description": "Vehicle Management System",
+  "scripts": {
+    "lint": "eslint --cache",
+    "lint:fix": "eslint --cache --fix"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "eslint": "^10.17.0"
+  }
 }
