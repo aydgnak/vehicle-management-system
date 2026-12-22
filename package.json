@@ -5,8 +5,9 @@
   "description": "Vehicle Management System",
   "scripts": {
     "prepare": "husky",
-    "lint": "eslint --cache",
-    "lint:fix": "eslint --cache --fix"
+    "lint": "eslint --cache && pnpm -r run lint",
+    "lint:fix": "eslint --cache --fix && pnpm -r run lint:fix",
+    "typecheck": "pnpm -r run typecheck"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
