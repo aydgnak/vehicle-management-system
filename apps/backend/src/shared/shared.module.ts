@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
+import { PrismaModule } from './prisma/index.js'
 
 @Module({
-  imports: [],
+  imports: [
+    PrismaModule,
+  ],
 })
 export class SharedModule {}

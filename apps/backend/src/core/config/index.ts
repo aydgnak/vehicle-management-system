@@ -2,15 +2,18 @@ import type { ConfigFactory } from '@nestjs/config'
 import type { InferOutput } from 'valibot'
 import { getDotPath, object, safeParse } from 'valibot'
 import { appConfig, appSchema } from './app.config.js'
+import { databaseConfig, databaseSchema } from './database.config.js'
 
 // Loads
 export const loads: ConfigFactory[] = [
   appConfig,
+  databaseConfig,
 ]
 
 // Schema
 const configSchema = object({
   ...appSchema.entries,
+  ...databaseSchema.entries,
 })
 export type ConfigO = InferOutput<typeof configSchema>
 

@@ -8,6 +8,8 @@ import { AppModule } from './app.module.js'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, new NodeAdapter())
 
+  app.enableShutdownHooks()
+
   const configService = app.get(ConfigService<ConfigO, true>)
 
   const port = configService.get('PORT', { infer: true })

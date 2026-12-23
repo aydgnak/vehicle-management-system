@@ -35,6 +35,9 @@ jobs:
       - name: Build packages
         run: pnpm run build:packages
 
+      - name: Generate prisma client
+        run: pnpm -F backend exec prisma generate
+
       - name: Lint
         run: pnpm run lint
 
