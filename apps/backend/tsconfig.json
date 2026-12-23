@@ -7,6 +7,9 @@
     "rootDir": ".",
     "module": "nodenext",
     "moduleResolution": "nodenext",
+    "paths": {
+      "@app/*": ["./src/*/index.ts"]
+    },
     "resolvePackageJsonExports": true,
     "types": ["vitest/globals", "node"],
     "strict": true,
