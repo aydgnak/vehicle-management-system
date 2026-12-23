@@ -1,12 +1,10 @@
 import { env } from 'node:process'
 import { registerAs } from '@nestjs/config'
-import { object, parse, pipe, regex, string } from 'valibot'
+import { object, parse } from 'valibot'
+import { envUrlPipe } from './pipes/env-url.pipe.js'
 
 export const redisSchema = object({
-  REDIS_URL: pipe(
-    string(),
-    regex(/^rediss?:\/\/[^/?#\s]\S*$/, 'Expected a Redis connection URL (redis:// or rediss://)'),
-  ),
+  REDIS_URL: envUrlPipe(['redis:', 'rediss:']),
 })
 
 export const redisConfig = registerAs('redis', () => parse(redisSchema, {

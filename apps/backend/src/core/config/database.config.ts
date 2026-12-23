@@ -1,12 +1,10 @@
 import { env } from 'node:process'
 import { registerAs } from '@nestjs/config'
-import { object, parse, pipe, regex, string } from 'valibot'
+import { object, parse } from 'valibot'
+import { envUrlPipe } from './pipes/env-url.pipe.js'
 
 export const databaseSchema = object({
-  DATABASE_URL: pipe(
-    string(),
-    regex(/^postgres(?:ql)?:\/\/\S+$/, 'Expected a direct PostgreSQL connection URL'),
-  ),
+  DATABASE_URL: envUrlPipe(['postgres:', 'postgresql:']),
 })
 
 export const databaseConfig = registerAs('database', () => parse(databaseSchema, {

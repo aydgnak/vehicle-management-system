@@ -14,9 +14,26 @@ async function bootstrap() {
     }),
   )
 
+  app.useSecurityHeaders()
+
   const configService = app.get(ConfigService<ConfigO, true>)
 
   const port = configService.get('PORT', { infer: true })
+
+  const clientOrigin = new URL(
+    configService.get('CLIENT_URL', { infer: true }),
+  ).origin
+
+  app.enableCors({
+    origin: clientOrigin,
+    credentials: true,
+  })
+
+  app.enableCsrfProtection({
+    trustedOrigins: [
+      clientOrigin,
+    ],
+  })
 
   app.enableShutdownHooks()
 
