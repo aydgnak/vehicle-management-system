@@ -1,5 +1,5 @@
+import type { ConfigO } from '@app/core/config'
 import type { OnModuleDestroy, OnModuleInit } from '@nestjs/common'
-import type { ConfigO } from '../../core/config/index.js'
 import { Injectable, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Redis } from 'ioredis'

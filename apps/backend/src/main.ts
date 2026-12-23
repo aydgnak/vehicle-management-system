@@ -1,4 +1,4 @@
-import type { ConfigO } from './core/config/index.js'
+import type { ConfigO } from '@app/core/config'
 import { Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
