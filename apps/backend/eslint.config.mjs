@@ -6,4 +6,7 @@ export default antfu({
   typescript: {
     tsconfigPath: resolve(import.meta.dirname, 'tsconfig.json'),
   },
+  ignores: [
+    'src/core/database/migrations/**',
+  ],
 })
