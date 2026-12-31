@@ -1,7 +1,7 @@
 {
   "name": "vms",
   "private": true,
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "description": "Vehicle Management System",
   "scripts": {
     "prepare": "husky",
