@@ -1,9 +1,11 @@
 import { RedisModule, RedisService } from '@app/shared/redis'
 import { Module } from '@nestjs/common'
-import { ConfigModule } from '@nestjs/config'
+import { ConfigModule, ConfigService } from '@nestjs/config'
 import { APP_GUARD } from '@nestjs/core'
 import { minutes, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
-import { loads, validate } from './config/index.js'
+import { TypeOrmModule } from '@nestjs/typeorm'
+import { ConfigO, loads, validate } from './config/index.js'
+import { dataSourceOptions } from './database/index.js'
 import { createThrottlerStorage } from './throttling/index.js'
 
 @Module({
@@ -12,6 +14,14 @@ import { createThrottlerStorage } from './throttling/index.js'
       cache: true,
       validate,
       load: loads,
+    }),
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<ConfigO, true>) => ({
+        ...dataSourceOptions,
+        url: config.get('DATABASE_URL', { infer: true }),
+      }),
     }),
     ThrottlerModule.forRootAsync({
       imports: [RedisModule],
