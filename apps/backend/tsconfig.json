@@ -8,8 +8,7 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "paths": {
-      "@app/*": ["./src/*/index.ts"],
-      "@app/prisma-client": ["./src/generated/prisma/client.ts"]
+      "@app/*": ["./src/*/index.ts"]
     },
     "resolvePackageJsonExports": true,
     "types": ["vitest/globals", "node"],
