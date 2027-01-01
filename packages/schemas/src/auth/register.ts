@@ -3,6 +3,7 @@ import { emailSchema } from '@common/email'
 import { passwordSchema } from '@common/password'
 import { forward, nonEmpty, object, partialCheck, pipe, string } from 'valibot'
 
+// Schema
 export const registerSchema = pipe(
   object({
     email: emailSchema,
@@ -27,3 +28,11 @@ export const registerSchema = pipe(
 
 export type RegisterI = InferInput<typeof registerSchema>
 export type RegisterO = InferOutput<typeof registerSchema>
+
+// Response
+export const registerResponseSchema = object({
+  uuid: string(),
+  email: string(),
+})
+
+export type RegisterR = InferOutput<typeof registerResponseSchema>

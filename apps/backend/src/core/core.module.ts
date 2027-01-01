@@ -1,7 +1,7 @@
 import { RedisModule, RedisService } from '@app/shared/redis'
-import { Module } from '@nestjs/common'
+import { Module, StandardSchemaSerializerInterceptor, StandardSchemaValidationPipe } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
-import { APP_GUARD } from '@nestjs/core'
+import { APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
 import { minutes, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { ConfigO, loads, validate } from './config/index.js'
@@ -41,6 +41,14 @@ import { createThrottlerStorage } from './throttling/index.js'
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_PIPE,
+      useClass: StandardSchemaValidationPipe,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: StandardSchemaSerializerInterceptor,
     },
   ],
 })
