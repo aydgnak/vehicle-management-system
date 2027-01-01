@@ -256,7 +256,7 @@ importers:
         version: 1.6.0(typescript@6.0.3)
     devDependencies:
       '@antfu/eslint-config':
-        specifier: ^11.0.0
+        specifier: 11.0.0
         version: 11.0.0(@eslint-react/eslint-plugin@5.30.10(eslint@10.17.0)(typescript@6.0.3))(@next/eslint-plugin-next@16.5.3(eslint@10.17.0))(@typescript-eslint/typescript-estree@8.77.0(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.48)(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0))(eslint@10.17.0)(typescript@6.0.3)(vitest@5.1.2)
       '@nestjs/cli':
         specifier: 12.1.0
@@ -277,7 +277,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       eslint:
-        specifier: ^10.17.0
+        specifier: 10.17.0
         version: 10.17.0
       source-map-support:
         specifier: 0.5.21
@@ -314,16 +314,16 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@antfu/eslint-config':
-        specifier: ^11.0.0
+        specifier: 11.0.0
         version: 11.0.0(@eslint-react/eslint-plugin@5.30.10(eslint@10.17.0)(typescript@5.9.3))(@next/eslint-plugin-next@16.5.3(eslint@10.17.0))(@typescript-eslint/typescript-estree@8.77.0(typescript@5.9.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0)(typescript@5.9.3))(@vue/compiler-sfc@3.5.48)(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0))(eslint@10.17.0)(typescript@5.9.3)(vitest@5.1.2)
       '@eslint-react/eslint-plugin':
-        specifier: ^5.30.10
+        specifier: 5.30.10
         version: 5.30.10(eslint@10.17.0)(typescript@5.9.3)
       '@next/eslint-plugin-next':
-        specifier: ^16.5.3
+        specifier: 16.5.3
         version: 16.5.3(eslint@10.17.0)
       '@types/node':
-        specifier: ^20
+        specifier: 20.19.43
         version: 20.19.43
       '@types/react':
         specifier: ^19
@@ -332,13 +332,13 @@ importers:
         specifier: ^19
         version: 19.3.0(@types/react@19.3.4)
       eslint:
-        specifier: ^10.17.0
+        specifier: 10.17.0
         version: 10.17.0
       eslint-plugin-react-refresh:
-        specifier: ^0.5.8
+        specifier: 0.5.8
         version: 0.5.8(eslint@10.17.0)
       typescript:
-        specifier: ^5
+        specifier: 5.9.3
         version: 5.9.3
 
   packages/schemas:
