@@ -12,7 +12,6 @@ export class AuthController {
   ) {}
 
   @Post('register')
-  @HttpCode(HttpStatus.OK)
   @SerializeOptions({ schema: registerResponseSchema })
   async register(
     @Body({ schema: registerSchema }) data: RegisterO,
@@ -26,5 +25,21 @@ export class AuthController {
     @Body({ schema: loginSchema }) data: LoginO,
   ) {
     return this.authService.login(data)
+  }
+
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  async refresh(
+    @Body('refreshToken') refreshToken: string,
+  ) {
+    return this.authService.refresh(refreshToken)
+  }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async logout(
+    @Body('refreshToken') refreshToken: string,
+  ) {
+    return this.authService.logout(refreshToken)
   }
 }

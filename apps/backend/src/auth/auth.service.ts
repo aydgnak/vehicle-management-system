@@ -35,4 +35,12 @@ export class AuthService {
 
     return this.tokenService.issue(found.uuid)
   }
+
+  async refresh(refreshToken: string) {
+    return this.tokenService.refresh(refreshToken)
+  }
+
+  async logout(refreshToken: string) {
+    await this.tokenService.revoke(refreshToken)
+  }
 }
