@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config'
 import { AuthController } from './auth.controller.js'
 import { AuthService } from './auth.service.js'
 import { JwtAuthProvider } from './providers/index.js'
+import { TypeOrmRefreshTokenStore } from './stores/index.js'
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { JwtAuthProvider } from './providers/index.js'
   providers: [
     AuthService,
     JwtAuthProvider,
+    TypeOrmRefreshTokenStore,
   ],
 })
 export class AuthModule {}
