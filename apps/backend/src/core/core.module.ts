@@ -1,7 +1,9 @@
+import { LocksModule } from '@app/core/locks'
 import { RedisModule, RedisService } from '@app/shared/redis'
 import { Module, StandardSchemaSerializerInterceptor, StandardSchemaValidationPipe } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
+import { ScheduleModule } from '@nestjs/schedule'
 import { minutes, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { ConfigO, loads, validate } from './config/index.js'
@@ -36,6 +38,8 @@ import { createThrottlerStorage } from './throttling/index.js'
         ],
       }),
     }),
+    LocksModule,
+    ScheduleModule.forRoot(),
   ],
   providers: [
     {

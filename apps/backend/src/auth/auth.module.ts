@@ -6,6 +6,7 @@ import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { AuthController } from './auth.controller.js'
 import { AuthService } from './auth.service.js'
+import { RefreshTokenCleanupJob } from './jobs/index.js'
 import { JwtAuthProvider } from './providers/index.js'
 import { TypeOrmRefreshTokenStore } from './stores/index.js'
 
@@ -33,6 +34,7 @@ import { TypeOrmRefreshTokenStore } from './stores/index.js'
     AuthService,
     JwtAuthProvider,
     TypeOrmRefreshTokenStore,
+    RefreshTokenCleanupJob,
   ],
 })
 export class AuthModule {}

@@ -1,7 +1,7 @@
 import type { RefreshTokenRecord, RefreshTokenStore } from '@nestjs/authentication'
 import { AuthenticationStorage } from '@nestjs/authentication'
 import { Injectable } from '@nestjs/common'
-import { EntityManager, IsNull, Repository } from 'typeorm'
+import { EntityManager, IsNull, LessThanOrEqual, Repository } from 'typeorm'
 import { RefreshToken } from '../entities/refresh-token.entity.js'
 
 @Injectable()
@@ -77,5 +77,11 @@ export class TypeOrmRefreshTokenStore implements RefreshTokenStore {
       { userId },
       { revoked: true },
     )
+  }
+
+  async deleteExpiredRefreshTokens(): Promise<void> {
+    await this.repository.delete({
+      familyExpiresAt: LessThanOrEqual(new Date()),
+    })
   }
 }
