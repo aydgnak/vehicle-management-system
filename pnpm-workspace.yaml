@@ -1,6 +1,10 @@
 minimumReleaseAgeExcludePrune: true
+
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
+trustPolicyExclude:
+  - undici-types@6.21.0
+
 shellEmulator: true
 
 packages:
