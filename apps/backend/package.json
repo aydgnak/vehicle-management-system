@@ -47,6 +47,8 @@
     "@nestjs/cli": "12.1.0",
     "@nestjs/schematics": "12.1.0",
     "@nestjs/testing": "12.8.0",
+    "@swc/cli": "^0.8.2",
+    "@swc/core": "^1.16.32",
     "@types/node": "26.6.12",
     "@types/supertest": "7.2.1",
     "@vitest/coverage-v8": "5.1.2",

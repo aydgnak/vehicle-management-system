@@ -6,3 +6,6 @@ shellEmulator: true
 packages:
   - 'apps/*'
   - 'packages/*'
+
+allowBuilds:
+  '@swc/core': false
