@@ -5,6 +5,9 @@ export default antfu({
   typescript: {
     tsconfigPath: './tsconfig.json',
   },
+  formatters: {
+    css: true,
+  },
   react: true,
   nextjs: true,
 })
